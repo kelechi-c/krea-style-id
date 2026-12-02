@@ -1,0 +1,74 @@
+[
+  {
+    "group": "content",
+    "name": "fox",
+    "url": "https://images.unsplash.com/photo-1474511320723-9a56873867b5?w=1024&q=90",
+    "path": "benchmark_images/content/fox.jpg"
+  },
+  {
+    "group": "content",
+    "name": "dog",
+    "url": "https://images.unsplash.com/photo-1552053831-71594a27632d?w=1024&q=90",
+    "path": "benchmark_images/content/dog.jpg"
+  },
+  {
+    "group": "content",
+    "name": "portrait",
+    "url": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=1024&q=90",
+    "path": "benchmark_images/content/portrait.jpg"
+  },
+  {
+    "group": "content",
+    "name": "mountains",
+    "url": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1024&q=90",
+    "path": "benchmark_images/content/mountains.jpg"
+  },
+  {
+    "group": "content",
+    "name": "city",
+    "url": "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1024&q=90",
+    "path": "benchmark_images/content/city.jpg"
+  },
+  {
+    "group": "content",
+    "name": "beach",
+    "url": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1024&q=90",
+    "path": "benchmark_images/content/beach.jpg"
+  },
+  {
+    "group": "style",
+    "name": "starry_night",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg?width=1024",
+    "path": "benchmark_images/style/starry_night.jpg"
+  },
+  {
+    "group": "style",
+    "name": "great_wave",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Great_Wave_off_Kanagawa.jpg?width=1024",
+    "path": "benchmark_images/style/great_wave.jpg"
+  },
+  {
+    "group": "style",
+    "name": "the_kiss",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg?width=1024",
+    "path": "benchmark_images/style/the_kiss.jpg"
+  },
+  {
+    "group": "style",
+    "name": "the_scream",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Edvard_Munch_-_The_Scream_-_Google_Art_Project.jpg?width=1024",
+    "path": "benchmark_images/style/the_scream.jpg"
+  },
+  {
+    "group": "style",
+    "name": "mondrian",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Piet_Mondriaan,_1930_-_Mondrian_Composition_II_in_Red,_Blue,_and_Yellow.jpg?width=1024",
+    "path": "benchmark_images/style/mondrian.jpg"
+  },
+  {
+    "group": "style",
+    "name": "water_lilies",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Claude_Monet_-_Water_Lilies_-_1906,_Ryerson.jpg?width=1024",
+    "path": "benchmark_images/style/water_lilies.jpg"
+  }
+]
