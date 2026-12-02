@@ -101,6 +101,27 @@ Outputs are written under `outputs/` in the workspace. The scripts record compar
 - `krea_style_id/metrics.py` — LPIPS, CLIP, PSNR, color and swap metrics
 - `scripts/` — diagnosis, validation, benchmark and ablation scripts
 
+## Benchmark snapshot
+
+Means over four real content–style pairs at 512×512. Lower content LPIPS and swap LPIPS are better; higher CLIP similarities are better. Swap LPIPS compares outputs from the original and a top/bottom-swapped style reference.
+
+| Method | Content LPIPS ↓ | Content CLIP ↑ | Style CLIP ↑ | Swap LPIPS ↓ |
+|---|---:|---:|---:|---:|
+| Native RoPE, all blocks | 0.930 | 0.265 | **0.864** | 0.730 |
+| PDR, all blocks | 1.158 | 0.166 | 0.391 | 0.114 |
+| StyleID++, all blocks | 1.071 | 0.215 | 0.423 | 0.205 |
+| PDR, blocks 24–27 | 0.747 | 0.411 | 0.481 | **0.072** |
+| StyleID++, blocks 24–27 | 0.712 | 0.416 | 0.473 | 0.109 |
+| StyleID++ late + query preservation | 0.660 | 0.444 | 0.462 | 0.080 |
+| Global style tokens | **0.535** | **0.611** | 0.402 | 0.189 |
+| Soft global/local hybrid | 0.556 | 0.560 | 0.433 | 0.138 |
+
+Native RoPE has the highest style CLIP but copies reference layout. Late PDR has the lowest swap sensitivity among the content-preserving methods. Global tokens have the highest simple content-plus-style CLIP sum; the soft hybrid is the most useful compromise when local texture is also required.
+
+![Style-transfer method comparison](docs/figures/method_grid.png)
+
+The full surgical diagnosis, equations, causal layer map, inversion controls, and ablations are in the [sciel_lab report](https://github.com/kelechi-c/sciel/blob/main/sciel_lab/articles/krea2-styleidpp-surgical-diagnosis.md). Machine-readable results are in `docs/results/`.
+
 ## Reference
 
 Chun Xie and Itaru Kitahara. *StyleID++: Position-Decoupled and Structure-Coherent Style Retrieval across Diffusion Architectures*. arXiv:2611.33323, 2026.
