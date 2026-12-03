@@ -86,9 +86,13 @@ Useful controls:
 ## Reproduce the research runs
 
 ```bash
-python scripts/diagnose_krea2.py       # surgical internal diagnosis
-python scripts/validate_pipeline.py    # custom forward vs diffusers oracle
-python scripts/benchmark_styleid.py    # multi-pair methods + style-swap leakage
+python scripts/diagnose_krea2.py                # surgical internal diagnosis
+python scripts/validate_pipeline.py             # custom forward vs diffusers oracle
+python scripts/benchmark_styleid.py             # multi-pair methods + style-swap leakage
+python scripts/detect_style_layers_probes.py    # 6x6 factorial probes & SAE token cache
+python scripts/detect_style_layers_sae_causal.py # 56 TopK SAEs + 28-block causal sweeps
+python scripts/test_sae_steering_residual.py    # residual-preserving SAE double dissociation
+python scripts/make_style_layer_figures.py      # render style-layer detection figures
 ```
 
 Outputs are written under `outputs/` in the workspace. The scripts record comparison tables through Qualia when run inside a Qualia runtime.
@@ -99,7 +103,22 @@ Outputs are written under `outputs/` in the workspace. The scripts record compar
 - `krea_style_id/styleid_pp.py` — inversion/forward-noising, PDR, ACR, hybrid transfer
 - `krea_style_id/sref.py` — Chameleon/Lyra image-to-style-token adapter
 - `krea_style_id/metrics.py` — LPIPS, CLIP, PSNR, color and swap metrics
-- `scripts/` — diagnosis, validation, benchmark and ablation scripts
+- `scripts/` — diagnosis, validation, benchmark, SAE/probe style-layer detection, and ablation scripts
+- `docs/style_layers.md` — full 28-block DiT style-layer detection report, tables, and figures
+- `docs/results/` — machine-readable JSON/CSV measurements (`style_layers_summary.csv`, `style_layer_probes.json`, `style_layer_sae_causal.json`, `benchmark_results.json`, `krea2_diagnosis.json`)
+- `docs/figures/` — diagnostic and benchmark figures
+
+## DiT style-layer detection (blocks 24–27)
+
+Prompt-free visual probing (6×6 balanced factorial set + 12 real images), 56 per-block TopK SAEs ($M=8{,}192, k=32$), single-block causal patching, and residual-preserving SAE steering show a sharp U-shaped functional split across the 28 blocks:
+
+- **Blocks 0–1 (early raw visual/layout):** high visual style variance ($R^2_{\text{style}} = 0.685\text{–}0.757$), but block 0 patching alters coarse background geometry (+0.706 style gain, LPIPS 0.610).
+- **Blocks 8–14 (semantic content core):** content variance peaks at blocks 10–11 ($R^2_{\text{content}} = 0.476\text{–}0.500$, block 10 SAE content share 0.727, 752 content-monosemantic latents in block 11, 100% content-probe accuracy across blocks 7–20); patching flips subject pose.
+- **Blocks 24–27 (transferable style hub):** 979–1,436 monosemantic style latents per block (75.2–81.6% of active latents style-leaning), $R^2_{\text{style}} = 0.576\text{–}0.609$, and block 27 alone delivers +0.793 causal style gain with fixed pose. Swapping only style-leaning SAE latents ($R^2_S > R^2_C$) in blocks 24–27 yields +0.5125 style gain vs +0.0440 for content-leaning latents ($R^2_C \ge R^2_S$).
+
+![Probes and TopK SAE per-layer decomposition](docs/figures/style_layers_probes_and_sae.png)
+
+See [docs/style_layers.md](docs/style_layers.md) for all 28 block metrics, GQA KV-group heatmaps, and causal SAE grids.
 
 ## Benchmark snapshot
 
